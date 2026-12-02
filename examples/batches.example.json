@@ -1,0 +1,1 @@
+{"d0000":{"classes":["Example::MidnightHousekeepingWorker"],"jobs":["example_midnight_housekeeping_worker"]},"h12":{"classes":["Example::NoonReportWorker"],"jobs":["example_noon_report_worker"]}}

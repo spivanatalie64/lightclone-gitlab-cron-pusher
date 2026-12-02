@@ -1,0 +1,22 @@
+# Example systemd units for gitlab-cron-pusher.
+#
+# One templated service fires any batch; one timer per batch carries
+# that batch's schedule. In the reference deployment there are 57
+# timers -- one per distinct cadence in GitLab's cron registry --
+# each running the batch(es) due at that cadence.
+#
+# Install:
+#   sudo install -m644 gitlab-cron-pusher@.service /etc/systemd/system/
+#   sudo install -m644 gitlab-cron-pusher-d0000.timer /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now gitlab-cron-pusher-d0000.timer
+
+[Unit]
+Description=GitLab cron pusher -- batch %i
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/gitlab-cron-pusher.env
+ExecStart=/usr/local/lib/gitlab-cron-pusher/push-batch.sh %i

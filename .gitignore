@@ -1,0 +1,9 @@
+# Real instance data -- captured templates and batch maps are specific
+# to one GitLab instance and are never published. Build yours with
+# capture.py; see examples/ for the file shapes.
+templates-by-job.json
+batches.json
+gitlab-version.txt
+payloads*.jsonl
+pusher.env
+__pycache__/

@@ -1,0 +1,1 @@
+{"example_mailer_worker":{"payload":{"args":[],"class":"Example::MailerWorker","created_at":0,"enqueued_at":0,"jid":"000000000000000000000000","queue":"mailers","retry":3}},"user_status_cleanup_batch_worker":{"payload":{"args":[],"class":"UserStatusCleanup::BatchWorker","created_at":0,"enqueued_at":0,"jid":"000000000000000000000000","queue":"default","retry":3}}}

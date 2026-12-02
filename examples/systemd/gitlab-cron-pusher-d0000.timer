@@ -1,0 +1,15 @@
+# Example timer: fire the d0000 batch (the jobs whose cron schedule is
+# daily at 00:00) once a day, with jitter, surviving downtime via
+# Persistent=true (a missed fire runs at next boot instead of never).
+
+[Unit]
+Description=GitLab cron pusher -- d0000 batch, daily 00:00
+
+[Timer]
+OnCalendar=*-*-* 00:00:00 UTC
+RandomizedDelaySec=120
+Persistent=true
+Unit=gitlab-cron-pusher@d0000.service
+
+[Install]
+WantedBy=timers.target
